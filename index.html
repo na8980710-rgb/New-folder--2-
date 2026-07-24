@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeniorHeart Guardian AI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffecd2,#fcb69f);
+    color:#333;
+    line-height:1.8;
+}
+
+header{
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    padding:70px 20px;
+    text-align:center;
+    color:white;
+}
+
+header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.tagline{
+    font-size:20px;
+    opacity:0.95;
+}
+
+.section{
+    padding:60px 10%;
+    background:white;
+}
+
+.section:nth-child(even){
+    background:#fff6f0;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#c2185b;
+    font-size:30px;
+}
+
+.card{
+    background:#ffe0ec;
+    padding:25px;
+    margin:20px 0;
+    border-radius:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:15px 30px;
+    background:#ff6a88;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+.result-box{
+    background:#e8f5e9;
+    padding:25px;
+    margin-top:25px;
+    border-radius:20px;
+}
+
+footer{
+    padding:40px;
+    background:#c2185b;
+    color:white;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>❤️ SeniorHeart Guardian AI</h1>
+<p class="tagline">
+منصة ذكية لحماية صحة القلب لكبار السن – الوقاية تبدأ بالمعرفة
+</p>
+<p>
+تحليل علمي شامل • توعية صحية موسعة • توصيات وقائية مبنية على بيانات
+</p>
+</header>
+
+<section class="section">
+<h2>ما هو مرض القلب؟</h2>
+
+<div class="card">
+<p>
+مرض القلب هو مصطلح يشمل مجموعة من الاضطرابات التي تؤثر على عضلة القلب أو الأوعية الدموية. 
+يزداد خطر الإصابة مع التقدم في العمر نتيجة تراكم الدهون في الشرايين، ارتفاع ضغط الدم، وضعف اللياقة البدنية.
+</p>
+<p>
+تشمل أمراض القلب: مرض الشريان التاجي، فشل القلب، اضطرابات ضربات القلب، وأمراض صمامات القلب.
+</p>
+</div>
+
+<div class="card">
+<h3>📊 إحصائيات مهمة</h3>
+<p>
+- أمراض القلب من أكثر الأسباب شيوعًا للوفاة عالميًا.  
+- كبار السن هم الفئة الأكثر عرضة للمضاعفات.  
+- الوقاية المبكرة تقلل المخاطر بنسبة كبيرة.  
+</p>
+</div>
+</section>
+
+<section class="section">
+<h2>الأعراض الشائعة</h2>
+<div class="grid">
+<div class="card">ألم أو ضغط في الصدر</div>
+<div class="card">ضيق في التنفس</div>
+<div class="card">تورم القدمين</div>
+<div class="card">الإرهاق المزمن</div>
+<div class="card">عدم انتظام ضربات القلب</div>
+<div class="card">دوار أو إغماء</div>
+</div>
+</section>
+
+<section class="section">
+<h2>عوامل الخطر</h2>
+<div class="grid">
+<div class="card">ارتفاع ضغط الدم</div>
+<div class="card">السمنة وزيادة الوزن</div>
+<div class="card">قلة النشاط البدني</div>
+<div class="card">التوتر المزمن</div>
+<div class="card">التاريخ العائلي</div>
+<div class="card">ارتفاع الكوليسترول</div>
+</div>
+</section>
+
+<section class="section">
+<h2>أدخل بياناتك لتحليل المخاطر</h2>
+
+<input type="number" id="age" placeholder="العمر">
+<input type="number" id="bp" placeholder="ضغط الدم الانقباضي">
+<input type="number" id="hr" placeholder="معدل ضربات القلب">
+<input type="number" id="bmi" placeholder="مؤشر كتلة الجسم BMI">
+<input type="number" id="stress" placeholder="مستوى التوتر (1-10)">
+<input type="number" id="activity" placeholder="ساعات النشاط أسبوعياً">
+<input type="number" id="family" placeholder="تاريخ عائلي (0 لا - 1 نعم)">
+
+<button onclick="analyze()">تحليل الحالة الصحية</button>
+
+<canvas id="chart"></canvas>
+<div id="result" class="result-box"></div>
+
+</section>
+
+<section class="section">
+<h2>نصائح وقائية لكبار السن</h2>
+<div class="card">
+<p>
+✔ ممارسة نشاط بدني معتدل 30 دقيقة يوميًا.  
+✔ تقليل الملح والدهون المشبعة.  
+✔ قياس ضغط الدم بانتظام.  
+✔ النوم الجيد 7-8 ساعات يوميًا.  
+✔ متابعة طبية دورية خاصة بعد سن الستين.  
+</p>
+</div>
+</section>
+
+<footer>
+SeniorHeart Guardian AI © 2026  
+منصة توعوية تحليلية لدعم صحة القلب لكبار السن
+</footer>
+
+<script>
+function normalize(value,min,max){
+return Math.min(Math.max((value-min)/(max-min)*100,0),100);
+}
+
+function analyze(){
+const age=parseFloat(document.getElementById("age").value);
+const bp=parseFloat(document.getElementById("bp").value);
+const hr=parseFloat(document.getElementById("hr").value);
+const bmi=parseFloat(document.getElementById("bmi").value);
+const stress=parseFloat(document.getElementById("stress").value);
+const activity=parseFloat(document.getElementById("activity").value);
+const family=parseFloat(document.getElementById("family").value);
+
+if(isNaN(age)||isNaN(bp)||isNaN(hr)||isNaN(bmi)||isNaN(stress)||isNaN(activity)||isNaN(family)){
+alert("يرجى إدخال جميع البيانات");
+return;
+}
+
+const score=
+normalize(bp,120,200)*0.25+
+normalize(hr,70,140)*0.15+
+normalize(bmi,22,40)*0.15+
+normalize(stress,1,10)*0.15+
+(100-normalize(activity,0,7))*0.1+
+family*10+
+normalize(age,60,90)*0.1;
+
+let status;
+if(score<30){status="مستوى خطر منخفض";}
+else if(score<60){status="مستوى خطر متوسط";}
+else{status="مستوى خطر مرتفع";}
+
+document.getElementById("result").innerHTML=
+`<h3>مؤشر المخاطر: ${score.toFixed(2)}</h3>
+<h3>${status}</h3>
+<p>يعتمد التقييم على نموذج تحليل متعدد العوامل يجمع بين المؤشرات الحيوية والسلوكية.</p>`;
+
+drawChart(score);
+}
+
+function drawChart(score){
+const ctx=document.getElementById("chart").getContext("2d");
+if(window.chartInstance) window.chartInstance.destroy();
+window.chartInstance=new Chart(ctx,{
+type:'doughnut',
+data:{
+labels:["خطر","آمن"],
+datasets:[{
+data:[score,100-score],
+backgroundColor:["#ff4081","#4caf50"]
+}]
+}
+});
+}
+</script>
+
+</body>
+</html>
